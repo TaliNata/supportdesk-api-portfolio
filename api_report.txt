@@ -1,0 +1,35 @@
+SupportDesk API report
+Generated at: 2026-12-27 19:41:13
+API is available
+Total tickets: 17
+
+Urgent tickets: 3
+Tickets:
+ID: 1 | Title: Cannot log in | Priority: high
+ID: 2 | Title: Payment failed | Priority: urgent
+ID: 3 | Title: Updated by Postman | Priority: high
+ID: 4 | Title: Login page not loading | Priority: high
+ID: 5 | Title: API returns 401 error | Priority: urgent
+ID: 6 | Title: Unable to update payment method | Priority: medium
+ID: 7 | Title: Internal server error | Priority: urgent
+ID: 8 | Title: CSV upload failed | Priority: low
+ID: 9 | Title: Dashboard loading slowly | Priority: medium
+ID: 10 | Title: Password reset email not received | Priority: high
+ID: 11 | Title: Too many requests error | Priority: high
+ID: 17 | Title: Environment variable test | Priority: medium
+ID: 20 | Title: Environment variable test | Priority: medium
+ID: 21 | Title: Updated by Postman | Priority: high
+ID: 23 | Title: Environment variable test | Priority: medium
+ID: 24 | Title: Environment variable test | Priority: medium
+ID: 31 | Title: Environment variable test | Priority: medium
+
+Tickets by priority:
+high: 6
+urgent: 3
+medium: 7
+low: 1
+
+Urgent tickets:
+ID: 2 | Title: Payment failed
+ID: 5 | Title: API returns 401 error
+ID: 7 | Title: Internal server error
