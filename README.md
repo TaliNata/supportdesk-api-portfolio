@@ -76,3 +76,26 @@ python api_check.py
 ## Purpose
 
 This project was created as a practical portfolio project to demonstrate skills in API support, Python automation, REST API testing, SQL, and troubleshooting.
+
+## Postman Collection
+
+The project includes a Postman collection with automated API tests.
+
+[Download Postman Collection](supportdesk-api-portfolio.json)
+
+The collection contains four requests:
+
+- **POST** — Create Ticket
+- **GET** — Get Ticket
+- **PUT** — Update Ticket
+- **DELETE** — Delete Ticket
+
+### How to run
+
+1. Import `supportdesk-api-portfolio.json` into Postman.
+2. Configure the following environment variables:
+   - `base_url` — `http://127.0.0.1:8000`
+   - `api_token` — your API token
+3. Select the environment and run the requests in order.
+
+The collection includes automated tests for HTTP status codes and API responses. The ticket ID is saved automatically after creating a ticket.
