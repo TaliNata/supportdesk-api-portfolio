@@ -99,3 +99,27 @@ The collection contains four requests:
 3. Select the environment and run the requests in order.
 
 The collection includes automated tests for HTTP status codes and API responses. The ticket ID is saved automatically after creating a ticket.
+
+## SQL Investigation
+
+Extended the SupportDesk project with a relational SQLite database for practical SQL investigations.
+
+### Database tables
+
+- "tickets" — support tickets.
+- "customers" — customer information.
+- "ticket_comments" — ticket communication history.
+- "ticket_history" — ticket change history.
+
+### SQL skills demonstrated
+
+- Data retrieval and filtering using "SELECT" and "WHERE".
+- Joining related tables using "JOIN" and "LEFT JOIN".
+- Identifying customers without tickets and tickets without comments.
+- Aggregating data using "COUNT", "GROUP BY", and "ORDER BY".
+- Analyzing ticket activity and identifying the latest updates using "MAX".
+
+### SQL scripts are available in the "sql/" directory
+
+- "schema.sql" — database structure.
+- "queries.sql" — practical investigation queries.
