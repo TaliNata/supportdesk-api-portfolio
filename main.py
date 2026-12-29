@@ -87,6 +87,7 @@ def create_ticket(ticket: TicketCreate, user: dict = Depends(verify_token)):
 )
 def get_tickets(
     priority: str | None = None,
+    status: str | None = None,
     search: str | None = None,
     user: dict = Depends(verify_token),
 ):
@@ -102,6 +103,10 @@ def get_tickets(
     if priority:
         query += " AND priority = ?"
         params.append(priority)
+
+    if status:
+        query += " AND status = ?"
+        params.append(status)
 
     if search:
         query += " AND (title LIKE ? OR description LIKE ?)"

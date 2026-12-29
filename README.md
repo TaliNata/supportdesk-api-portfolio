@@ -20,7 +20,10 @@ The project simulates a technical support environment where users can create, vi
 
 - REST API with CRUD operations
 - Ticket creation and management
-- Search and filtering by priority
+- Ticket status management
+- Ticket assignment to support agents
+- Automatic tracking of ticket update timestamps
+- Search and filtering by priority and status
 - SQLite database integration
 - Authentication using API tokens
 - Role-based access control
@@ -28,6 +31,27 @@ The project simulates a technical support environment where users can create, vi
 - Automated API checks using Python
 - Ticket statistics and report generation
 - Error handling and request timeouts
+
+## API Filtering
+
+The `GET /tickets` endpoint supports filtering and searching using query parameters.
+
+Available parameters:
+
+- `priority` — filter tickets by priority.
+- `status` — filter tickets by status.
+- `search` — search by keywords in ticket titles and descriptions.
+
+Examples:
+
+```text
+/tickets?priority=high
+/tickets?status=open
+/tickets?priority=high&status=closed
+/tickets?status=closed&search=Unable
+```
+
+Multiple filters can be combined in a single request.
 
 ## Python Automation
 
@@ -106,20 +130,20 @@ Extended the SupportDesk project with a relational SQLite database for practical
 
 ### Database tables
 
-- "tickets" — support tickets.
-- "customers" — customer information.
-- "ticket_comments" — ticket communication history.
-- "ticket_history" — ticket change history.
+- `tickets` — support tickets.
+- `customers` — customer information.
+- `ticket_comments` — ticket communication history.
+- `ticket_history` — ticket change history.
 
 ### SQL skills demonstrated
 
-- Data retrieval and filtering using "SELECT" and "WHERE".
-- Joining related tables using "JOIN" and "LEFT JOIN".
+- Data retrieval and filtering using `SELECT` and `WHERE`.
+- Joining related tables using `JOIN` and `LEFT JOIN`.
 - Identifying customers without tickets and tickets without comments.
-- Aggregating data using "COUNT", "GROUP BY", and "ORDER BY".
-- Analyzing ticket activity and identifying the latest updates using "MAX".
+- Aggregating data using `COUNT`, `GROUP BY`, and `ORDER BY`.
+- Analyzing ticket activity and identifying the latest updates using `MAX`.
 
-### SQL scripts are available in the "sql/" directory
+### SQL scripts are available in the `sql/` directory
 
-- "schema.sql" — database structure.
-- "queries.sql" — practical investigation queries.
+- `schema.sql` — database structure.
+- `queries.sql` — practical investigation queries.
