@@ -5,7 +5,10 @@ CREATE TABLE tickets (
     title TEXT NOT NULL,
     description TEXT NOT NULL,
     priority TEXT NOT NULL,
-    owner TEXT NOT NULL DEFAULT 'admin'
+    status TEXT NOT NULL DEFAULT 'open',
+    owner TEXT NOT NULL DEFAULT 'admin',
+    assigned_to TEXT,
+    updated_at TEXT
 );
 
 CREATE TABLE customers (

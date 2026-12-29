@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Header, Depends
 from pydantic import BaseModel
-
+from typing import Literal
 from database import get_connection, create_table
 
 app = FastAPI()
@@ -51,6 +51,8 @@ class TicketUpdate(BaseModel):
     title: str
     description: str
     priority: str
+    status: Literal["open", "in_progress", "pending", "resolved", "closed"]
+    assigned_to: str | None = None
 
 
 @app.get("/")
@@ -154,10 +156,17 @@ def update_ticket(
     cursor = connection.execute(
         """
         UPDATE tickets
-        SET title = ?, description = ?, priority = ?
+        SET title = ?, description = ?, priority = ?, status = ?, assigned_to = ?, updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
         """,
-        (ticket.title, ticket.description, ticket.priority, ticket_id),
+        (
+            ticket.title,
+            ticket.description,
+            ticket.priority,
+            ticket.status,
+            ticket.assigned_to,
+            ticket_id,
+        ),
     )
 
     connection.commit()

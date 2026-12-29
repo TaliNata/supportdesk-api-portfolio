@@ -17,7 +17,11 @@ def create_table():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
             description TEXT NOT NULL,
-            priority TEXT NOT NULL
+            priority TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'open',
+            owner TEXT NOT NULL DEFAULT 'admin',
+            assigned_to TEXT,
+            updated_at TEXT
         )
     """)
 
@@ -29,6 +33,24 @@ def create_table():
         connection.execute("""
             ALTER TABLE tickets
             ADD COLUMN owner TEXT NOT NULL DEFAULT 'admin'
+        """)
+
+    if "status" not in column_names:
+        connection.execute("""
+            ALTER TABLE tickets
+            ADD COLUMN status TEXT NOT NULL DEFAULT 'open'
+        """)
+
+    if "assigned_to" not in column_names:
+        connection.execute("""
+            ALTER TABLE tickets
+            ADD COLUMN assigned_to TEXT
+        """)
+
+    if "updated_at" not in column_names:
+        connection.execute("""
+            ALTER TABLE tickets
+            ADD COLUMN updated_at TEXT
         """)
 
     connection.commit()
